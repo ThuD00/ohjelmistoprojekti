@@ -22,30 +22,37 @@ Järjestelmän suunnittelussa huomioidaan myös mahdollinen jatkokehitys. Tuleva
 
 Projektin käyttöliittymän suunnittelussa hyödynnetään tilaajan toimittamia alustavia wireframe-malleja. Wireframet toimivat suunnittelun tukena ja antavat suuntaa järjestelmän tärkeimpien käyttöliittymien rakenteesta ja toiminnallisuudesta. Niitä ei kuitenkaan käsitellä lopullisina käyttöliittymäsuunnitelmina vaan niitä voidaan muokata projektin edetessä määriteltyjen tarpeiden perusteella.
 
+### Toteutunut järjestelmä
+Projektin tuloksena toteutettiin TicketGuru-lipunmyyntijärjestelmä, joka on tarkoitettu lipputoimiston henkilökunnan käyttöön. Järjestelmän avulla voidaan hallita tapahtumia ja niiden lipputyyppejä, myydä lippuja sekä tarkastella myyntitietoja.
+
+Järjestelmässä on kolme käyttäjäroolia: admin, myyjä ja tapahtuman järjestäjä. Käyttäjäroolit määrittävät, mitä toimintoja käyttäjä voi järjestelmässä suorittaa.
+
+Järjestelmän keskeisiä toimintoja ovat tapahtumien ja lipputyyppien hallinta, lippujen myynti sekä myyntiraporttien tarkastelu. Lipunmyynnin yhteydessä järjestelmä muodostaa myyntitapahtuman ja yksilölliset liput, joihin sisältyy QR-koodi lippujen tarkistamista varten.
+
+Toteutettu järjestelmä keskittyy lipputoimiston sisäiseen käyttöön. Alkuperäisessä suunnitelmassa mainittu asiakkaiden itsenäinen verkkokauppa on jätetty mahdolliseksi jatkokehityskohteeksi.
+
 ## Järjestelmän määrittely
-- Käyttäjäroolit: Tapahtuman järjestäjä, asiakas ja lipuntarkastaja
-1. Asiakas: "Haluan ostaa lipun haluamaani tapahtumaan."
- - Kirjautuu sisään palveluun.
- - Käy läpi tapahtuma listaa löytääkseen haluamansa.
- - Valitsee tapahtuman ja siirtyy lippu tyypin valintaan.
- - Maksutavan valinta lipun ostamiseen.
- - Siirtymä käyttäjän liput näkymään ja tulostukseen.
-2. Lipunmyyjä: "Bändin osuus olisi mukava nähdä lipunmyynnissä."
+- Käyttäjäroolit: Tapahtuman järjestäjä, admin ja myyjä
+1. Admin
+ - Kirjautuu sisään admina.
+ - Voi hallita järjestelmän tapahtumia ja lipputyyppejä.
+ - Voi tarkastella ja hallita myyntitietoja.
+ - Voi käyttää järjestelmän kaikkia hallintatoimintoja.
+2. Lipunmyyjä
  - Kirjautuu sisään järjestelmään myyjänä tapahtumat näkymlle.
- - Luo uuden tapahtuman.
- - Asettaa tapahtuman ajankohdan, paikan, kuvauksen, kaupunging sekä lippujen määrän.
- - Tarkentaa lippunäkymällä eri lippujen kuvauksen ja hinnan.
- - Käy tarkastamassa viime tapahtuman myyntiraportin.
-3. Tapahtuma järjestäjä: "Olisi hyvä saada tapahtuman sivuihin jokin viittaus."
+ - Voi myydä lippuja järjestelmän tapahtumiin.
+ - Voi tarkastella omia myyntitapahtumiaan ja myyntiraporttejaan.
+ - Voi tarkastella tilausten tietoja.
+3. Tapahtuman järjestäjä
  - Kirjautuu sisään tapahtuma järjestäjänä.
- - Valitsee oman tapahtumansa.
+ - Voi tarkastella tapahtumia.
  - Muokkaa ajankohdan muutoksen tulevaan tapahtumaan.
- - Tarkastaa samalla myytyjen lippujen määrän.
- - Valitsee menneen tapahtuman raportin näkeäkseen kokonaismyynnin.
+ - Voi hallita omia tapahtumiaan ja niiden lipputyyppejä.
+ - Ei voi suorittaa lipunmyyntiä.
 ## Käyttöliittymä
-- Asiakas voi kirjautua sisään näkeäkseen lipunmyynnin, tapahtumaluettelon ja myyntitapahtumansa.
-- Tapahtuman järjestäjä voi kirjautua näkeäkseen myyntiraportin ja tapahtumanhallinnan.
-- Lipunmyyjä hallitsee järjestelmää, näkee myyntiraportin, tapahtumien hallinnan sekä voi luoda uuden tapahtuman.
+- Admin voi kirjautua sisään näkeäkseen lipunmyynnin, tapahtumaluettelon ja myyntitapahtumansa.
+- Tapahtuman järjestäjä hallitsee tapahtumien hallinnan sekä voi luoda uuden tapahtuman.
+- Lipunmyyjä myy lippuja tapahtumiin ja näkee oman myyntiraportin 
 ![Käyttöliittymän kuvaus](/docs/kayttoLiittyma.png)
 
 ## Tietokanta
