@@ -69,6 +69,12 @@ async function haeLipputyypit() {
     return;
   }
 
+  const tapahtumaResponse = await fetch(`/api/tapahtumat/${tapahtumaId}`);
+    if (!tapahtumaResponse.ok) {
+      throw new Error("Tapahtuman tietojen hakeminen epäonnistui.");
+    }
+    const tapahtuma = await tapahtumaResponse.json();
+
   try {
     const response = await fetch(
       `/api/tapahtumat/${tapahtumaId}/lipputyypit`
@@ -97,13 +103,11 @@ async function haeLipputyypit() {
         `Hinta: ${Number(lipputyyppi.lipunHinta).toFixed(2)} €`;
 
       const jaljella = document.createElement("p");
-
-      if (lipputyyppi.liputJaljella == null) {
-        jaljella.textContent = "Lippuja jäljellä: tapahtuman kapasiteetin mukaan";
-      } else {
-        jaljella.textContent =
-          `Lippuja jäljellä: ${lipputyyppi.liputJaljella}`;
-      }
+        if (lipputyyppi.liputJaljella == null) {
+          jaljella.textContent = `Lippuja jäljellä: ${tapahtuma.liputJaljella}`;
+        } else {
+          jaljella.textContent = `Lippuja jäljellä: ${lipputyyppi.liputJaljella}`;
+        }
 
       const label = document.createElement("label");
       label.textContent = "Määrä: ";
